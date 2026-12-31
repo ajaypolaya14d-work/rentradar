@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply bg-white text-ink font-sans; }
+h1, h2, h3 { @apply font-display; }
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-4; }
+  .field { @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-3; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-radar px-5 py-3 font-semibold text-white hover:bg-ink; }
+}
