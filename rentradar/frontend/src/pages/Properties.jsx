@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import useApi from '../hooks/useApi';
 import SearchBar from '../components/SearchBar';
 import PropertyCard from '../components/PropertyCard';
 import { searchProperties } from '../services/propertyService';
@@ -11,7 +12,7 @@ const filters = [
 
 export default function Properties() {
   const [params, setParams] = useSearchParams();
-  const list = searchProperties(Object.fromEntries(params));
+  const { data: list = [], loading, error } = useApi(() => searchProperties(Object.fromEntries(params)), params.toString());
   const change = (name, value) => {
     const next = new URLSearchParams(params);
     if (value) next.set(name, value); else next.delete(name);
@@ -29,8 +30,8 @@ export default function Properties() {
           </select>
         ))}
       </div>
-      <p className="my-4">{list.length} demo listings. <Link to="/properties" className="underline">Clear filters</Link></p>
-      {list.length === 0 && <p>Nothing matches these filters.</p>}
+      <p className="my-4">{loading ? 'Loading…' : error ? 'Could not load listings.' : `${list.length} demo listings.`} <Link to="/properties" className="underline">Clear filters</Link></p>
+      {!loading && !error && list.length === 0 && <p>Nothing matches these filters.</p>}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map(p => <PropertyCard key={p.id} p={p} />)}</div>
     </div>
   );

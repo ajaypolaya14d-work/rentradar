@@ -28,8 +28,9 @@ export default function MapView() {
     }).addTo(map);
     map.fitBounds(Object.values(points), { padding: [30, 30] });
 
-    localities.forEach(name => {
-      const list = searchProperties({ locality: name });
+    let active = true;
+    searchProperties().then(all => active && localities.forEach(name => {
+      const list = all.filter(p => p.locality === name);
       if (!list.length || !points[name]) return;
       const popup = document.createElement('div');
       const title = document.createElement('strong');
@@ -45,9 +46,9 @@ export default function MapView() {
       L.circleMarker(points[name], { radius: 11, color: '#0F7A61', fillColor: '#0F7A61', fillOpacity: 0.8 })
         .addTo(map)
         .bindPopup(popup);
-    });
+    })).catch(() => {});
 
-    return () => map.remove();
+    return () => { active = false; map.remove(); };
   }, [navigate]);
 
   return (

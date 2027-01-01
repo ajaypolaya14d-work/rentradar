@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import useApi from '../hooks/useApi';
 import SearchBar from '../components/SearchBar';
 import PropertyCard from '../components/PropertyCard';
 import { localities } from '../data/properties';
@@ -17,6 +18,7 @@ const Trio = ({ title, items }) => (
 );
 
 export default function Home() {
+  const { data: featured = [], error } = useApi(getFeatured, 'featured');
   return (
     <>
       <section className="relative overflow-hidden bg-ink py-16 text-white">
@@ -29,7 +31,7 @@ export default function Home() {
       </section>
       <section className="wrap mt-14">
         <h2 className="mb-4 text-2xl">Featured rentals</h2>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{getFeatured().map(p => <PropertyCard key={p.id} p={p} />)}</div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{error && <p>Could not load listings.</p>}{featured.map(p => <PropertyCard key={p.id} p={p} />)}</div>
       </section>
       <section className="wrap mt-14">
         <h2 className="mb-4 text-2xl">Popular localities</h2>

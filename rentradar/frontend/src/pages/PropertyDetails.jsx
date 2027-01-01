@@ -1,10 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
 import { Building2 } from 'lucide-react';
+import useApi from '../hooks/useApi';
 import { getProperty } from '../services/propertyService';
 
 export default function PropertyDetails() {
   const { id } = useParams();
-  const p = getProperty(id);
+  const { data: p, loading, error } = useApi(() => getProperty(id), id);
+  if (loading) return <p className="wrap py-24">Loading…</p>;
+  if (error) return <p className="wrap py-24">Could not load this property.</p>;
   if (!p) return (
     <div className="wrap py-24">
       <h1 className="mb-4 text-3xl">Property not found</h1>
